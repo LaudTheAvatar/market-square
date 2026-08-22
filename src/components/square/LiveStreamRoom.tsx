@@ -327,7 +327,7 @@ export const LiveStreamRoom: React.FC<LiveStreamRoomProps> = ({ activity, onClos
           <span className="font-bold text-xs text-white flex items-center gap-2">
             <span>💬 Live Chat</span>
             <span className="bg-white/10 text-white/70 text-[10px] px-2 py-0.5 rounded-full">
-              TikTok Mode
+              Live Arena
             </span>
           </span>
           <span className="text-[10px] text-white/40 font-mono">Real-Time Stream</span>

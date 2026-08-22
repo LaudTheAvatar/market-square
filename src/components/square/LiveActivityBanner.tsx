@@ -36,7 +36,7 @@ export const LiveActivityBanner: React.FC<LiveActivityBannerProps> = ({ activity
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-semibold text-red-400 tracking-wide uppercase">
-                TikTok Live & Arcade Arena
+                Native Live & Arcade Arena
               </span>
               {activity.viewerCount && (
                 <span className="text-xs text-white/50 bg-white/10 px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -69,7 +69,7 @@ export const LiveActivityBanner: React.FC<LiveActivityBannerProps> = ({ activity
             href={`/dashboard/square/stream/${activity.id}`}
             className="w-full md:w-auto px-6 py-2.5 rounded-full bg-red-600 text-white font-bold text-sm hover:bg-red-500 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer animate-pulse"
           >
-            <span>▶ Join TikTok Live Arena</span>
+            <span>▶ Join Live Arena</span>
             {activity.accessType === "ticketed" && activity.price && (
               <span className="bg-black/20 px-2 py-0.5 rounded-full text-xs font-bold">
                 {activity.price}
