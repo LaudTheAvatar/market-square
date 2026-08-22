@@ -24,8 +24,8 @@ export const SquareHeaderNav: React.FC<SquareHeaderNavProps> = ({
   ];
 
   return (
-    <div className="rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.92)] p-2.5 backdrop-blur-xl shadow-xl mb-4 flex items-center justify-between gap-3 sticky top-14 z-30">
-      {/* Sub-nav tabs */}
+    <div className="hidden sm:flex rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.92)] p-2.5 backdrop-blur-xl shadow-xl mb-4 items-center justify-between gap-3 sticky top-14 z-30">
+      {/* Sub-nav tabs (Desktop/Tablet only, hidden on mobile since bottom nav is active) */}
       <div className="flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href;
@@ -55,7 +55,7 @@ export const SquareHeaderNav: React.FC<SquareHeaderNavProps> = ({
       </div>
 
       {/* Quick Action CTAs */}
-      <div className="hidden sm:flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         {onOpenSchedule && (
           <button
             onClick={onOpenSchedule}

@@ -28,7 +28,7 @@ export const ArkMobileHeader: React.FC<ArkMobileHeaderProps> = ({ onOpenCompose 
       <div className="flex items-center gap-3">
         <button
           onClick={() => setIsMenuOpen(true)}
-          className="p-1.5 rounded-xl bg-white/5 border border-white/12 text-white hover:bg-white/10 transition-all cursor-pointer"
+          className="p-2 rounded-xl bg-white/5 border border-white/12 text-white hover:bg-white/10 transition-all cursor-pointer"
           aria-label="Open Navigation Menu"
         >
           <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -43,36 +43,24 @@ export const ArkMobileHeader: React.FC<ArkMobileHeaderProps> = ({ onOpenCompose 
         </Link>
       </div>
 
-      {/* Right Quick Actions */}
-      <div className="flex items-center gap-2">
-        <Link
-          href="/dashboard/square/messages"
-          className="relative p-2 rounded-full bg-white/5 border border-white/12 text-white/80 hover:text-white"
-        >
-          💬
-          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white font-bold text-[9px] flex items-center justify-center">
-            3
-          </span>
-        </Link>
+      {/* Right: Clean + Post Button (no messages icon here) */}
+      <button
+        onClick={onOpenCompose}
+        className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-white/90 shadow-md cursor-pointer"
+      >
+        + Post
+      </button>
 
-        <button
-          onClick={onOpenCompose}
-          className="px-3.5 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-white/90 shadow-md cursor-pointer"
-        >
-          + Post
-        </button>
-      </div>
-
-      {/* Mobile Drawer Menu Overlay */}
+      {/* Mobile Drawer Menu with Blur Backdrop */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-50 flex">
-          {/* Backdrop */}
+          {/* Blurred Backdrop covering the entire site */}
           <div
             onClick={() => setIsMenuOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md transition-all animate-fadeIn"
           />
 
-          {/* Drawer content */}
+          {/* Drawer Panel */}
           <div className="relative w-72 max-w-[80vw] bg-[#0c0c0e] border-r border-white/15 h-full p-5 flex flex-col justify-between z-10 shadow-2xl">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
