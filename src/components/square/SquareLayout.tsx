@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { ArkSidebar } from "../layout/ArkSidebar";
+import { ArkMobileHeader } from "../layout/ArkMobileHeader";
+import { ArkMobileBottomNav } from "../layout/ArkMobileBottomNav";
 import { SquareHeaderNav } from "./SquareHeaderNav";
 import { TrendingSidebar } from "./TrendingSidebar";
 import { ComposeModal } from "./ComposeModal";
@@ -19,13 +21,16 @@ export const SquareLayout: React.FC<SquareLayoutProps> = ({ children, onPostCrea
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex selection:bg-white selection:text-black">
-      {/* 1. Main Ark Left Navigation Sidebar (matching user screenshot) */}
+      {/* 1. Main Ark Left Navigation Sidebar (Desktop) */}
       <ArkSidebar />
 
       {/* Main App Content Container */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        {/* Top Header Bar */}
-        <header className="h-14 border-b border-white/10 px-6 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-30">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen pb-16 lg:pb-0">
+        {/* Mobile Header with Hamburger Drawer */}
+        <ArkMobileHeader onOpenCompose={() => setIsComposeOpen(true)} />
+
+        {/* Desktop Top Header Bar */}
+        <header className="hidden lg:flex h-14 border-b border-white/10 px-6 items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <span className="text-xs text-white/50 uppercase tracking-widest font-mono">
               Ark Ecosystem / <span className="text-white font-bold">Market Square</span>
@@ -39,9 +44,9 @@ export const SquareLayout: React.FC<SquareLayoutProps> = ({ children, onPostCrea
           </div>
         </header>
 
-        {/* 2. Main Market Square Content Area with Sub-Nav */}
-        <div className="max-w-7xl mx-auto w-full px-4 py-5 flex-1">
-          {/* Market Square Sub-Nav Bar (Feed | Discover | Messages | Notifs | Bookmarks) */}
+        {/* 2. Main Market Square Content Area */}
+        <div className="max-w-7xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-5 flex-1">
+          {/* Sub-Nav Bar (Feed | Discover | Messages | Notifs | Bookmarks) */}
           <SquareHeaderNav
             onOpenCompose={() => setIsComposeOpen(true)}
             onOpenSchedule={() => setIsScheduleOpen(true)}
@@ -56,6 +61,9 @@ export const SquareLayout: React.FC<SquareLayoutProps> = ({ children, onPostCrea
           </div>
         </div>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <ArkMobileBottomNav />
 
       {/* Modals */}
       <ComposeModal

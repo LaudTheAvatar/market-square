@@ -14,16 +14,17 @@ function MessagesContent() {
 
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
   const [activeConvId, setActiveConvId] = useState<string>(initialConversations[0].id);
+  const [showMobileChat, setShowMobileChat] = useState<boolean>(false);
   const [messageInput, setMessageInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isNewDmOpen, setIsNewDmOpen] = useState(false);
 
-  // Auto-select or create DM when ?user=id is in URL
   useEffect(() => {
     if (targetUserId) {
       const existing = conversations.find((c) => c.participant.id === targetUserId);
       if (existing) {
         setActiveConvId(existing.id);
+        setShowMobileChat(true);
       } else {
         const targetUser = getUserById(targetUserId);
         if (targetUser) {
@@ -44,6 +45,7 @@ function MessagesContent() {
           };
           setConversations((prev) => [newConv, ...prev]);
           setActiveConvId(newConv.id);
+          setShowMobileChat(true);
         }
       }
     }
@@ -94,6 +96,7 @@ function MessagesContent() {
       setConversations([newConv, ...conversations]);
       setActiveConvId(newConv.id);
     }
+    setShowMobileChat(true);
     setIsNewDmOpen(false);
   };
 
@@ -103,9 +106,9 @@ function MessagesContent() {
   );
 
   return (
-    <div className="rounded-[24px] border border-white/18 bg-[rgba(16,16,18,0.62)] backdrop-blur-[14px] overflow-hidden shadow-2xl flex flex-col md:flex-row h-[720px]">
-      {/* Left: Conversations List */}
-      <div className="w-full md:w-80 border-r border-white/12 flex flex-col h-full bg-black/40">
+    <div className="rounded-[24px] border border-white/18 bg-[rgba(16,16,18,0.62)] backdrop-blur-[14px] overflow-hidden shadow-2xl flex flex-col md:flex-row h-[680px]">
+      {/* Left: Conversations List (Hidden on mobile if chat active) */}
+      <div className={`w-full md:w-80 border-r border-white/12 flex-col h-full bg-black/40 ${showMobileChat ? "hidden md:flex" : "flex"}`}>
         <div className="p-4 border-b border-white/12 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-base text-white">Direct Messages</h2>
@@ -132,8 +135,11 @@ function MessagesContent() {
             return (
               <button
                 key={c.id}
-                onClick={() => setActiveConvId(c.id)}
-                className={`w-full p-3 flex items-start gap-3 transition-colors text-left cursor-pointer ${
+                onClick={() => {
+                  setActiveConvId(c.id);
+                  setShowMobileChat(true);
+                }}
+                className={`w-full p-3.5 flex items-start gap-3 transition-colors text-left cursor-pointer ${
                   isActive ? "bg-white/10" : "hover:bg-white/[0.04]"
                 }`}
               >
@@ -155,11 +161,18 @@ function MessagesContent() {
         </div>
       </div>
 
-      {/* Right: Active Chat Area */}
-      <div className="flex-1 flex flex-col h-full bg-black/20">
+      {/* Right: Active Chat Area (Hidden on mobile if chat not active) */}
+      <div className={`flex-1 flex-col h-full bg-black/20 ${showMobileChat ? "flex" : "hidden md:flex"}`}>
         {/* Chat Header */}
         <div className="p-3.5 border-b border-white/12 flex items-center justify-between bg-white/[0.02]">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            {/* Mobile Back Button */}
+            <button
+              onClick={() => setShowMobileChat(false)}
+              className="md:hidden p-1.5 rounded-lg bg-white/10 text-white text-xs font-bold"
+            >
+              ← Back
+            </button>
             <img
               src={activeConv.participant.avatar}
               alt={activeConv.participant.name}

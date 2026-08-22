@@ -24,7 +24,7 @@ export const SquareHeaderNav: React.FC<SquareHeaderNavProps> = ({
   ];
 
   return (
-    <div className="rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.62)] p-2.5 backdrop-blur-[14px] shadow-lg mb-5 flex flex-col sm:flex-row items-center justify-between gap-3 sticky top-2 z-30">
+    <div className="rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.92)] p-2.5 backdrop-blur-xl shadow-xl mb-4 flex items-center justify-between gap-3 sticky top-14 z-30">
       {/* Sub-nav tabs */}
       <div className="flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto">
         {tabs.map((tab) => {
@@ -33,7 +33,7 @@ export const SquareHeaderNav: React.FC<SquareHeaderNavProps> = ({
             <Link
               key={tab.name}
               href={tab.href}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 isActive
                   ? "bg-white text-black shadow-md font-bold"
                   : "text-white/70 hover:bg-white/[0.08] hover:text-white"
@@ -55,7 +55,7 @@ export const SquareHeaderNav: React.FC<SquareHeaderNavProps> = ({
       </div>
 
       {/* Quick Action CTAs */}
-      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+      <div className="hidden sm:flex items-center gap-2 shrink-0">
         {onOpenSchedule && (
           <button
             onClick={onOpenSchedule}
