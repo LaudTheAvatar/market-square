@@ -29,7 +29,16 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({ user, compact = false 
             <span className="text-xs text-white/50 truncate block">{user.handle}</span>
           </div>
         </Link>
-        <FollowButton initialIsFollowing={user.isFollowing} size="sm" />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href={`/dashboard/square/messages?user=${user.id}`}
+            className="p-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white text-xs"
+            title="Direct Message"
+          >
+            💬
+          </Link>
+          <FollowButton initialIsFollowing={user.isFollowing} size="sm" />
+        </div>
       </div>
     );
   }
@@ -52,7 +61,17 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({ user, compact = false 
             }`}
           />
         </Link>
-        <FollowButton initialIsFollowing={user.isFollowing} />
+        <div className="flex items-center gap-2">
+          {user.id !== "me" && (
+            <Link
+              href={`/dashboard/square/messages?user=${user.id}`}
+              className="px-4 py-1.5 rounded-full border border-white/20 bg-white/5 text-white font-semibold text-xs hover:bg-white/10 transition-all flex items-center gap-1.5"
+            >
+              <span>💬 Message</span>
+            </Link>
+          )}
+          <FollowButton initialIsFollowing={user.isFollowing} />
+        </div>
       </div>
 
       <div className="mt-3">
