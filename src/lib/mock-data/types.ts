@@ -97,6 +97,22 @@ export interface Notification {
   createdAt: string;
 }
 
+export interface Message {
+  id: string;
+  senderId: string;
+  text: string;
+  timestamp: string;
+}
+
+export interface Conversation {
+  id: string;
+  participant: User;
+  lastMessage: string;
+  lastMessageTime: string;
+  unreadCount: number;
+  messages: Message[];
+}
+
 export type FeedTab = "for_you" | "following" | "live" | "trending";
 
 export interface Category {
