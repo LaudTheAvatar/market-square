@@ -23,44 +23,66 @@ export const ArkMobileHeader: React.FC<ArkMobileHeaderProps> = ({ onOpenCompose 
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0c0c0e]/95 backdrop-blur-xl border-b border-white/10 lg:hidden px-4 h-14 flex items-center justify-between">
-      {/* Left: Hamburger & Brand */}
-      <div className="flex items-center gap-3">
+    <>
+      <header className="sticky top-0 z-40 bg-[#0c0c0e]/95 backdrop-blur-xl border-b border-white/10 lg:hidden px-4 h-14 flex items-center justify-between">
+        {/* Left: Hamburger & Brand */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            className="p-2 rounded-xl bg-white/5 border border-white/12 text-white hover:bg-white/10 transition-all cursor-pointer"
+            aria-label="Open Navigation Menu"
+          >
+            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+            </svg>
+          </button>
+
+          <Link href="/dashboard/square" className="flex items-center gap-1.5">
+            <span className="font-extrabold text-sm text-white font-mono tracking-wider">
+              MARKET <span className="text-amber-400">SQUARE</span>
+            </span>
+          </Link>
+        </div>
+
+        {/* Right: Clean + Post Button */}
         <button
-          onClick={() => setIsMenuOpen(true)}
-          className="p-2 rounded-xl bg-white/5 border border-white/12 text-white hover:bg-white/10 transition-all cursor-pointer"
-          aria-label="Open Navigation Menu"
+          onClick={onOpenCompose}
+          className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-white/90 shadow-md cursor-pointer"
         >
-          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
-          </svg>
+          + Post
         </button>
+      </header>
 
-        <Link href="/dashboard/square" className="flex items-center gap-1.5">
-          <span className="font-extrabold text-sm text-white font-mono tracking-wider">
-            MARKET <span className="text-amber-400">SQUARE</span>
-          </span>
-        </Link>
-      </div>
-
-      {/* Right: Clean + Post Button (no messages icon here) */}
-      <button
-        onClick={onOpenCompose}
-        className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-white/90 shadow-md cursor-pointer"
-      >
-        + Post
-      </button>
-
-      {/* Mobile Drawer Menu with Blur Backdrop */}
+      {/* Mobile Drawer Menu with Global Viewport Blur Backdrop */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-50 flex">
-          {/* Blurred Backdrop covering the entire site */}
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 9999,
+          }}
+          className="flex"
+        >
+          {/* Backdrop covering full screen with blur */}
           <div
             onClick={() => setIsMenuOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-md transition-all animate-fadeIn"
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: "rgba(0, 0, 0, 0.85)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+            }}
+            className="transition-all animate-fadeIn"
           />
 
-          {/* Drawer Panel */}
+          {/* Slide-over Menu Panel */}
           <div className="relative w-72 max-w-[80vw] bg-[#0c0c0e] border-r border-white/15 h-full p-5 flex flex-col justify-between z-10 shadow-2xl">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
@@ -69,7 +91,7 @@ export const ArkMobileHeader: React.FC<ArkMobileHeaderProps> = ({ onOpenCompose 
                 </span>
                 <button
                   onClick={() => setIsMenuOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer hover:bg-white/20"
                 >
                   ✕
                 </button>
@@ -120,6 +142,6 @@ export const ArkMobileHeader: React.FC<ArkMobileHeaderProps> = ({ onOpenCompose 
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 };

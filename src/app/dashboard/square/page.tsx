@@ -30,7 +30,7 @@ export default function MarketSquareFeedPage() {
 
   return (
     <SquareLayout onPostCreated={handlePostCreated}>
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Stories Strip */}
         <div className="rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.62)] p-2 backdrop-blur-[14px]">
           <StoriesBar stories={stories} />
@@ -39,20 +39,18 @@ export default function MarketSquareFeedPage() {
         {/* Live Native Stream Banner (if live stream active) */}
         {liveActivity && <LiveActivityBanner activity={liveActivity} />}
 
-        {/* Feed Navigation Tabs */}
-        <div className="rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.62)] overflow-hidden backdrop-blur-[14px]">
-          <FeedTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        {/* Sticky Feed Navigation Tabs (No overflow-hidden parent!) */}
+        <FeedTabs activeTab={activeTab} onTabChange={setActiveTab} />
 
-          {/* Posts Timeline */}
-          <div className="p-4 space-y-4">
-            {filteredPosts.length > 0 ? (
-              filteredPosts.map((post) => <FeedCard key={post.id} post={post} />)
-            ) : (
-              <div className="py-12 text-center text-white/50 text-sm">
-                No posts found for this tab yet. Be the first to share an update!
-              </div>
-            )}
-          </div>
+        {/* Posts Timeline */}
+        <div className="space-y-4">
+          {filteredPosts.length > 0 ? (
+            filteredPosts.map((post) => <FeedCard key={post.id} post={post} />)
+          ) : (
+            <div className="py-12 text-center text-white/50 text-sm rounded-[22px] border border-white/18 bg-[rgba(16,16,18,0.62)] backdrop-blur-[14px]">
+              No posts found for this tab yet. Be the first to share an update!
+            </div>
+          )}
         </div>
       </div>
     </SquareLayout>

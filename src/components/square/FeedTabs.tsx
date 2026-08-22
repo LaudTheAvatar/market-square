@@ -17,14 +17,23 @@ export const FeedTabs: React.FC<FeedTabsProps> = ({ activeTab, onTabChange }) =>
   ];
 
   return (
-    <div className="sticky top-14 z-20 flex items-center border-b border-white/12 px-2 bg-[#0a0a0a]/90 backdrop-blur-xl shadow-md transition-all">
+    <div
+      style={{
+        position: "sticky",
+        top: "3.5rem", // top-14 (56px)
+        zIndex: 30,
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+      }}
+      className="flex items-center justify-around sm:justify-start border border-white/18 rounded-[20px] bg-[rgba(10,10,10,0.92)] px-2 shadow-xl mb-4 transition-all"
+    >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-3 text-xs sm:text-sm font-semibold transition-all relative cursor-pointer ${
               isActive ? "text-white font-bold" : "text-white/50 hover:text-white/80"
             }`}
           >
